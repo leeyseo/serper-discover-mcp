@@ -1,0 +1,23 @@
+runtime: container
+
+build:
+  dockerfile: Dockerfile
+  dockerBuildPath: .
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: ["serperApiKey"]
+    properties:
+      serperApiKey:
+        type: string
+        title: Serper API Key
+        description: "Get yours at https://serper.dev (free 2.5k searches/month)."
+        format: password
+  commandFunction: |-
+    (config) => ({
+      command: 'python',
+      args: ['server.py'],
+      env: { SERPER_API_KEY: config.serperApiKey }
+    })
